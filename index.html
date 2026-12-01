@@ -53,6 +53,43 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
   .grid.one .thumb { border-right:0; border-bottom:1px solid var(--line); }
   header .wrap { padding-top:32px; padding-bottom:28px; }
 }
+
+.bar { display:flex; flex-wrap:wrap; gap:12px 20px; align-items:center; justify-content:space-between; margin:0 0 18px; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; }
+.seg button { font:inherit; font-size:14px; color:var(--muted); background:transparent; border:0; padding:6px 12px; cursor:pointer; }
+.seg button + button { border-left:1px solid var(--line); }
+.seg button[aria-pressed="true"] { background:var(--surface); color:var(--text); font-weight:600; }
+.seg button:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
+.seglabel { font-size:12px; color:var(--muted); margin-right:8px; text-transform:uppercase; letter-spacing:0.06em; }
+.ctl { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.kind { font-size:12px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:0 0 4px !important; }
+.short, .code.none { display:none; }
+.card[hidden] { display:none !important; }
+.empty { color:var(--muted); display:none; }
+/* cards (default) */
+.grid .card.wide { grid-column:1 / -1; flex-direction:row; }
+.grid .card.wide .thumb { flex:0 0 46%; border-bottom:0; border-right:1px solid var(--line); display:flex; align-items:center; }
+/* list */
+.grid.v-list { grid-template-columns:minmax(0,1fr); gap:0; border-top:1px solid var(--line); }
+.v-list .card { border:0; border-bottom:1px solid var(--line); border-radius:0; flex-direction:column !important; }
+.v-list .thumb { display:none !important; }
+.v-list .body { padding:16px 0; }
+/* compact */
+.grid.v-compact { grid-template-columns:minmax(0,1fr); gap:0; border-top:1px solid var(--line); }
+.v-compact .card { border:0; border-bottom:1px solid var(--line); border-radius:0; flex-direction:row !important; }
+.v-compact .thumb, .v-compact .meta, .v-compact .text, .v-compact .kind { display:none !important; }
+.v-compact .body { display:grid; grid-template-columns:minmax(0,1fr) 9.5em 9em; gap:4px 16px; align-items:baseline; padding:10px 0; width:100%; }
+.v-compact h3 { font-size:15.5px; margin:0; }
+.v-compact .short { display:block; color:var(--muted); font-size:14px; margin:0 !important; }
+.v-compact .links { margin:0 !important; text-align:right; }
+.v-compact .code.none { display:inline; color:var(--muted); font-weight:400; }
+@media (max-width:720px) {
+  .grid .card.wide { flex-direction:column; }
+  .grid .card.wide .thumb { border-right:0; border-bottom:1px solid var(--line); }
+  .v-compact .body { grid-template-columns:minmax(0,1fr) auto; }
+  .v-compact .short { grid-column:1; grid-row:2; }
+  .v-compact .links { grid-column:2; grid-row:1 / span 2; align-self:center; }
+}
 </style>
 </head>
 <body>
@@ -63,7 +100,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
       <p class="role">Mixed-signal IC design</p>
       <p class="sub">B.S. Electrical Engineering, National Yang Ming Chiao Tung University, 2026</p>
       <nav class="nav" aria-label="Sections">
-        <a href="#research">Research</a><a href="#designs">Designs</a><a href="#education">Education</a><a href="https://github.com/danielwang890">GitHub</a>
+        <a href="#projects">Projects</a><a href="#education">Education</a><a href="https://github.com/danielwang890">GitHub</a>
       </nav>
     </div>
     <div class="wave" aria-hidden="true">
@@ -77,84 +114,107 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
     <h2>Interest</h2>
     <p class="lead">I'm interested in how to split the work between analog circuits and digital logic, and in digital techniques that correct analog non-idealities.</p>
   </section>
-  <section id="research">
-    <h2>Research</h2>
-    <div class="grid one">
-      <article class="card">
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="bar" role="group" aria-label="Project view options">
+      <div class="ctl"><span class="seglabel" id="lv">View</span>
+        <div class="seg" role="group" aria-labelledby="lv">
+          <button type="button" data-view="cards" aria-pressed="true">Cards</button><button type="button" data-view="list" aria-pressed="false">List</button><button type="button" data-view="compact" aria-pressed="false">Compact</button>
+        </div>
+      </div>
+      <div class="ctl"><span class="seglabel" id="lf">Show</span>
+        <div class="seg" role="group" aria-labelledby="lf">
+          <button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="analog" aria-pressed="false">Analog</button><button type="button" data-filter="digital" aria-pressed="false">Digital</button><button type="button" data-filter="verification" aria-pressed="false">Verification</button>
+        </div>
+      </div>
+    </div>
+    <div class="grid" id="projects-grid">
+      <article class="card wide noimg" data-area="analog">
         
         <div class="body">
+          <p class="kind">Research</p>
           <h3>Bandgap reference with a custom error amplifier</h3>
           <p class="meta">Mixed-Signal &amp; Power IC Lab · Prof. Ke-Horng Chen · 2024 · TSRI 0.18 µm</p>
-          <p>Designed a P-input folded-cascode op-amp with its own bias network (84 dB, 21 µA) and used it as the error amplifier of a PTAT/CTAT bandgap. Lowering R2/R1 from 10.6 to 9.75 gave the CTAT term more weight and brought the drift to 24 ppm/°C from −40 to 120 °C across five corners.</p>
-          
+          <p class="short">Research · 2024</p>
+          <p class="text">Designed a P-input folded-cascode op-amp with its own bias network (84 dB, 21 µA) and used it as the error amplifier of a PTAT/CTAT bandgap. Lowering R2/R1 from 10.6 to 9.75 gave the CTAT term more weight and brought the drift to 24 ppm/°C from −40 to 120 °C across five corners.</p>
+          <p class="links"><span class="code none">No code</span></p>
         </div>
       </article>
-      <article class="card">
-        <a class="thumb" href="assets/img/tans.svg" aria-label="Open the tANS throughput comparison diagram"><img src="assets/img/tans.svg" alt="tANS throughput comparison" loading="lazy"></a>
+      <article class="card wide" data-area="digital">
+        <a class="thumb" href="assets/img/tans.svg" aria-label="Open the tANS entropy encoder diagram"><img src="assets/img/tans.svg" alt="tANS entropy encoder diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Research</p>
           <h3>tANS entropy encoder</h3>
           <p class="meta">VLSI Signal Processing Lab · Prof. Tian-Sheuan Chang · 2025 · TSMC 40 nm</p>
-          <p>Led a three-student team that rebuilt two published FPGA tANS encoders as ASIC designs. The precomputed-table architecture runs about 2× faster up to 32 symbols (3.1 vs. 1.5 Gsymbols/s, post-synthesis), but its table grows quadratically with the symbol count. I wrote the Python models and table generators.</p>
-          <p class="links"><a href="https://github.com/danielwang890/tans-encoder">Code and write-up</a></p>
+          <p class="short">Research · 2025</p>
+          <p class="text">Led a three-student team that rebuilt two published FPGA tANS encoders as ASIC designs. The precomputed-table architecture runs about 2× faster up to 32 symbols (3.1 vs. 1.5 Gsymbols/s, post-synthesis), but its table grows quadratically with the symbol count. I wrote the Python models and table generators.</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/tans-encoder">Code and write-up</a></p>
         </div>
       </article>
-    </div>
-  </section>
-  <section id="designs">
-    <h2>Selected designs</h2>
-    <div class="grid">
-      <article class="card">
-        <a class="thumb" href="assets/img/mvdm.svg" aria-label="Open the MVDM accelerator block diagram diagram"><img src="assets/img/mvdm.svg" alt="MVDM accelerator block diagram" loading="lazy"></a>
+      <article class="card" data-area="digital">
+        <a class="thumb" href="assets/img/mvdm.svg" aria-label="Open the Motion vector difference matching accelerator diagram"><img src="assets/img/mvdm.svg" alt="Motion vector difference matching accelerator diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Course design</p>
           <h3>Motion vector difference matching accelerator</h3>
           <p class="meta">ICLAB final project · 2025 · TSRI 0.18 µm</p>
-          <p>Half-pixel interpolation with a multiplier-free 6-tap FIR and Hadamard-based SATD over 9 search points, with frame data in on-chip SRAM. Taken from RTL to GDSII: 4.8 ns gate-level, 11.6 ns post-layout.</p>
-          <p class="links"><a href="https://github.com/danielwang890/iclab-2025/tree/main/MVDM">Code and write-up</a></p>
+          <p class="short">ICLAB · 2025</p>
+          <p class="text">Half-pixel interpolation with a multiplier-free 6-tap FIR and Hadamard-based SATD over 9 search points, with frame data in on-chip SRAM. Taken from RTL to GDSII: 4.8 ns gate-level, 11.6 ns post-layout.</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/MVDM">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card">
-        <a class="thumb" href="assets/img/attention.svg" aria-label="Open the attention accelerator block diagram diagram"><img src="assets/img/attention.svg" alt="attention accelerator block diagram" loading="lazy"></a>
+      <article class="card" data-area="digital">
+        <a class="thumb" href="assets/img/attention.svg" aria-label="Open the Transformer attention accelerator diagram"><img src="assets/img/attention.svg" alt="Transformer attention accelerator diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Course design</p>
           <h3>Transformer attention accelerator</h3>
           <p class="meta">Digital Circuits and Systems final project · 2025 · TSRI 0.18 µm</p>
-          <p>Q/K/V projection and q·kᵀ share one 5-stage, 8-multiplier array, 8× fewer cycles than a single multiplier. Average-threshold sparsification and last-token-only output. 5.0 ns, 4.80 mm².</p>
-          <p class="links"><a href="https://github.com/danielwang890/transformer-attention-accelerator">Code and write-up</a></p>
+          <p class="short">DCS · 2025</p>
+          <p class="text">Q/K/V projection and q·kᵀ share one 5-stage, 8-multiplier array, 8× fewer cycles than a single multiplier. Average-threshold sparsification and last-token-only output. 5.0 ns, 4.80 mm².</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/transformer-attention-accelerator">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card">
-        <a class="thumb" href="assets/img/cpu.svg" aria-label="Open the RISC CPU block diagram diagram"><img src="assets/img/cpu.svg" alt="RISC CPU block diagram" loading="lazy"></a>
+      <article class="card" data-area="digital">
+        <a class="thumb" href="assets/img/cpu.svg" aria-label="Open the 16-bit RISC CPU diagram"><img src="assets/img/cpu.svg" alt="16-bit RISC CPU diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Course design</p>
           <h3>16-bit RISC CPU</h3>
           <p class="meta">ICLAB midterm project · 2025</p>
-          <p>Multi-cycle core whose instruction and data caches share one SRAM and refill over 128-beat AXI4 bursts. 3.7 ns.</p>
-          <p class="links"><a href="https://github.com/danielwang890/iclab-2025/tree/main/RISC_CPU">Code and write-up</a></p>
+          <p class="short">ICLAB · 2025</p>
+          <p class="text">Multi-cycle core whose instruction and data caches share one SRAM and refill over 128-beat AXI4 bursts. 3.7 ns.</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/RISC_CPU">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card">
-        <a class="thumb" href="assets/img/ntt.svg" aria-label="Open the NTT block diagram diagram"><img src="assets/img/ntt.svg" alt="NTT block diagram" loading="lazy"></a>
+      <article class="card" data-area="digital">
+        <a class="thumb" href="assets/img/ntt.svg" aria-label="Open the 128-point NTT across three clock domains diagram"><img src="assets/img/ntt.svg" alt="128-point NTT across three clock domains diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Course design</p>
           <h3>128-point NTT across three clock domains</h3>
           <p class="meta">ICLAB · 2025</p>
-          <p>Montgomery butterfly pipeline in the compute clock, a handshake synchronizer on the way in and a Gray-pointer asynchronous FIFO on the way out, checked in JasperGold.</p>
-          <p class="links"><a href="https://github.com/danielwang890/iclab-2025/tree/main/NTT">Code and write-up</a></p>
+          <p class="short">ICLAB · 2025</p>
+          <p class="text">Montgomery butterfly pipeline in the compute clock, a handshake synchronizer on the way in and a Gray-pointer asynchronous FIFO on the way out, checked in JasperGold.</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/NTT">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card">
-        <a class="thumb" href="assets/img/cnn.svg" aria-label="Open the CNN block diagram diagram"><img src="assets/img/cnn.svg" alt="CNN block diagram" loading="lazy"></a>
+      <article class="card" data-area="digital">
+        <a class="thumb" href="assets/img/cnn.svg" aria-label="Open the FP32 CNN inference engine diagram"><img src="assets/img/cnn.svg" alt="FP32 CNN inference engine diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Course design</p>
           <h3>FP32 CNN inference engine</h3>
           <p class="meta">ICLAB · 2025</p>
-          <p>Convolution, max-pooling, activation, two fully connected layers and softmax, all on one shared set of floating-point units.</p>
-          <p class="links"><a href="https://github.com/danielwang890/iclab-2025/tree/main/CNN">Code and write-up</a></p>
+          <p class="short">ICLAB · 2025</p>
+          <p class="text">Convolution, max-pooling, activation, two fully connected layers and softmax, all on one shared set of floating-point units.</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/CNN">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card">
-        <a class="thumb" href="assets/img/tb.svg" aria-label="Open the testbench block diagram diagram"><img src="assets/img/tb.svg" alt="testbench block diagram" loading="lazy"></a>
+      <article class="card" data-area="verification">
+        <a class="thumb" href="assets/img/tb.svg" aria-label="Open the SystemVerilog verification testbench diagram"><img src="assets/img/tb.svg" alt="SystemVerilog verification testbench diagram" loading="lazy"></a>
         <div class="body">
+          <p class="kind">Course design</p>
           <h3>SystemVerilog verification testbench</h3>
           <p class="meta">ICLAB · 2025</p>
-          <p>Stimulus generator with a golden model, 26 SVA assertions and 100% functional coverage.</p>
-          <p class="links"><a href="https://github.com/danielwang890/iclab-2025/tree/main/SV_Testbench">Code and write-up</a></p>
+          <p class="short">ICLAB · 2025</p>
+          <p class="text">Stimulus generator with a golden model, 26 SVA assertions and 100% functional coverage.</p>
+          <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/SV_Testbench">Code and write-up</a></p>
         </div>
       </article>
     </div>
@@ -172,5 +232,31 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
   </section>
 </main>
 <footer><div class="wrap">Diagrams link to full-size versions. Source code and write-ups are on <a href="https://github.com/danielwang890">GitHub</a>.</div></footer>
+<script>
+(function () {
+  var grid = document.getElementById('projects-grid');
+  var cards = grid.querySelectorAll('.card');
+  var vbtn = document.querySelectorAll('[data-view]');
+  var fbtn = document.querySelectorAll('[data-filter]');
+  function store(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function press(list, attr, val) { list.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute(attr) === val ? 'true' : 'false'); }); }
+  function setView(v) {
+    if (['cards', 'list', 'compact'].indexOf(v) < 0) v = 'cards';
+    grid.classList.remove('v-list', 'v-compact');
+    if (v !== 'cards') grid.classList.add('v-' + v);
+    press(vbtn, 'data-view', v); store('view', v);
+  }
+  function setFilter(f) {
+    if (['all', 'analog', 'digital', 'verification'].indexOf(f) < 0) f = 'all';
+    cards.forEach(function (c) { c.hidden = !(f === 'all' || c.getAttribute('data-area') === f); });
+    press(fbtn, 'data-filter', f); store('filter', f);
+  }
+  vbtn.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
+  fbtn.forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); }); });
+  setView(load('view') || 'cards');
+  setFilter(load('filter') || 'all');
+})();
+</script>
 </body>
 </html>
