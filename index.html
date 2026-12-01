@@ -90,6 +90,8 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
   .v-compact .short { grid-column:1; grid-row:2; }
   .v-compact .links { grid-column:2; grid-row:1 / span 2; align-self:center; }
 }
+.card { scroll-margin-top:16px; }
+.card:target { outline:2px solid var(--accent); outline-offset:2px; }
 </style>
 </head>
 <body>
@@ -129,7 +131,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
       </div>
     </div>
     <div class="grid" id="projects-grid">
-      <article class="card wide noimg" data-area="analog">
+      <article id="bandgap" class="card wide noimg" data-area="analog">
         
         <div class="body">
           <p class="kind">Research</p>
@@ -140,7 +142,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><span class="code none">No code</span></p>
         </div>
       </article>
-      <article class="card wide" data-area="digital">
+      <article id="tans" class="card wide" data-area="digital">
         <a class="thumb" href="assets/img/tans.svg" aria-label="Open the tANS entropy encoder diagram"><img src="assets/img/tans.svg" alt="tANS entropy encoder diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Research</p>
@@ -151,7 +153,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><a class="code" href="https://github.com/danielwang890/tans-encoder">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card" data-area="digital">
+      <article id="mvdm" class="card" data-area="digital">
         <a class="thumb" href="assets/img/mvdm.svg" aria-label="Open the Motion vector difference matching accelerator diagram"><img src="assets/img/mvdm.svg" alt="Motion vector difference matching accelerator diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Course design</p>
@@ -162,7 +164,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/MVDM">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card" data-area="digital">
+      <article id="attention" class="card" data-area="digital">
         <a class="thumb" href="assets/img/attention.svg" aria-label="Open the Transformer attention accelerator diagram"><img src="assets/img/attention.svg" alt="Transformer attention accelerator diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Course design</p>
@@ -173,7 +175,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><a class="code" href="https://github.com/danielwang890/transformer-attention-accelerator">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card" data-area="digital">
+      <article id="cpu" class="card" data-area="digital">
         <a class="thumb" href="assets/img/cpu.svg" aria-label="Open the 16-bit RISC CPU diagram"><img src="assets/img/cpu.svg" alt="16-bit RISC CPU diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Course design</p>
@@ -184,7 +186,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/RISC_CPU">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card" data-area="digital">
+      <article id="ntt" class="card" data-area="digital">
         <a class="thumb" href="assets/img/ntt.svg" aria-label="Open the 128-point NTT across three clock domains diagram"><img src="assets/img/ntt.svg" alt="128-point NTT across three clock domains diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Course design</p>
@@ -195,7 +197,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/NTT">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card" data-area="digital">
+      <article id="cnn" class="card" data-area="digital">
         <a class="thumb" href="assets/img/cnn.svg" aria-label="Open the FP32 CNN inference engine diagram"><img src="assets/img/cnn.svg" alt="FP32 CNN inference engine diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Course design</p>
@@ -206,7 +208,7 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
           <p class="links"><a class="code" href="https://github.com/danielwang890/iclab-2025/tree/main/CNN">Code and write-up</a></p>
         </div>
       </article>
-      <article class="card" data-area="verification">
+      <article id="testbench" class="card" data-area="verification">
         <a class="thumb" href="assets/img/tb.svg" aria-label="Open the SystemVerilog verification testbench diagram"><img src="assets/img/tb.svg" alt="SystemVerilog verification testbench diagram" loading="lazy"></a>
         <div class="body">
           <p class="kind">Course design</p>
@@ -255,7 +257,13 @@ footer { border-top:1px solid var(--line); color:var(--muted); font-size:13px; p
   vbtn.forEach(function (b) { b.addEventListener('click', function () { setView(b.getAttribute('data-view')); }); });
   fbtn.forEach(function (b) { b.addEventListener('click', function () { setFilter(b.getAttribute('data-filter')); }); });
   setView(load('view') || 'cards');
-  setFilter(load('filter') || 'all');
+  var target = location.hash ? document.getElementById(location.hash.slice(1)) : null;
+  setFilter(target && target.classList.contains('card') ? 'all' : (load('filter') || 'all'));
+  if (target) { target.scrollIntoView(); }
+  window.addEventListener('hashchange', function () {
+    var t = document.getElementById(location.hash.slice(1));
+    if (t && t.classList.contains('card') && t.hidden) { setFilter('all'); t.scrollIntoView(); }
+  });
 })();
 </script>
 </body>
