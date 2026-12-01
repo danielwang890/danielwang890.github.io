@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 520" width="960" height="520" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#1f2328">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#57606a"/>
+    </marker>
+  </defs>
+  <rect width="960" height="520" fill="#ffffff"/>
+
+  <!-- ROM -->
+  <rect x="15" y="80" width="125" height="80" rx="6" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="77" y="106" text-anchor="middle" font-weight="600">ROM</text>
+  <text x="77" y="124" text-anchor="middle" font-size="11" fill="#57606a">32-bit words,</text>
+  <text x="77" y="138" text-anchor="middle" font-size="11" fill="#57606a">8 × 4-bit each</text>
+  <text x="77" y="180" text-anchor="middle" font-size="11" fill="#57606a">read FSM drives</text>
+  <text x="77" y="194" text-anchor="middle" font-size="11" fill="#57606a">m_read, m_addr</text>
+
+  <!-- Input registers -->
+  <rect x="175" y="40" width="180" height="200" rx="8" fill="#f6f8fa" stroke="#8c959f"/>
+  <text x="190" y="60" font-weight="600">Input registers</text>
+  <rect x="190" y="72" width="150" height="56" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="265" y="96" text-anchor="middle" font-weight="600">x (tokens)</text>
+  <text x="265" y="114" text-anchor="middle" font-size="11" fill="#57606a">32 × 8 × 4-bit</text>
+  <rect x="190" y="142" width="150" height="80" rx="6" fill="#ffffff" stroke="#8c959f"/>
+  <text x="265" y="170" text-anchor="middle" font-weight="600">W_Q, W_K, W_V</text>
+  <text x="265" y="188" text-anchor="middle" font-size="11" fill="#57606a">8 × 8 × 4-bit each</text>
+  <path d="M 140 120 H 173" stroke="#57606a" stroke-width="1.5" fill="none" marker-end="url(#a)"/>
+
+  <!-- Matmul band -->
+  <rect x="385" y="40" width="560" height="200" rx="8" fill="#eef4fb" stroke="#4a78b5"/>
+  <text x="400" y="60" font-weight="600" fill="#2f5a8f">8-multiplier array, 5-stage pipeline: x′W_Q, x′W_K, x′W_V, then q·kᵀ</text>
+  <g>
+    <rect x="400" y="74" width="98" height="86" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+    <text x="449" y="104" text-anchor="middle" font-weight="600">1 Select</text>
+    <text x="449" y="122" text-anchor="middle" font-size="11" fill="#57606a">row, column,</text>
+    <text x="449" y="136" text-anchor="middle" font-size="11" fill="#57606a">operand mux</text>
+    <rect x="508" y="74" width="98" height="86" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+    <text x="557" y="104" text-anchor="middle" font-weight="600">2 Operands</text>
+    <text x="557" y="122" text-anchor="middle" font-size="11" fill="#57606a">8 pairs,</text>
+    <text x="557" y="136" text-anchor="middle" font-size="11" fill="#57606a">registered</text>
+    <rect x="616" y="74" width="98" height="86" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+    <text x="665" y="104" text-anchor="middle" font-weight="600">3 Multiply</text>
+    <text x="665" y="122" text-anchor="middle" font-size="11" fill="#57606a">8 × (11 × 11 bit)</text>
+    <rect x="724" y="74" width="98" height="86" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+    <text x="773" y="104" text-anchor="middle" font-weight="600">4 Add</text>
+    <text x="773" y="122" text-anchor="middle" font-size="11" fill="#57606a">8 → 1 tree</text>
+    <rect x="832" y="74" width="98" height="86" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+    <text x="881" y="104" text-anchor="middle" font-weight="600">5 Save</text>
+    <text x="881" y="122" text-anchor="middle" font-size="11" fill="#57606a">1 element</text>
+    <text x="881" y="136" text-anchor="middle" font-size="11" fill="#57606a">per cycle</text>
+  </g>
+  <rect x="400" y="186" width="260" height="42" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="530" y="212" text-anchor="middle" font-size="12"><tspan font-weight="600">q, k, v</tspan>  32 × 8 × 11-bit</text>
+  <rect x="682" y="186" width="248" height="42" rx="6" fill="#ffffff" stroke="#4a78b5"/>
+  <text x="806" y="212" text-anchor="middle" font-size="12"><tspan font-weight="600">q·kᵀ</tspan>  32 × 32 × 25-bit</text>
+
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 355 117 H 398" marker-end="url(#a)"/>
+    <path d="M 498 117 H 506" marker-end="url(#a)"/>
+    <path d="M 606 117 H 614" marker-end="url(#a)"/>
+    <path d="M 714 117 H 722" marker-end="url(#a)"/>
+    <path d="M 822 117 H 830" marker-end="url(#a)"/>
+    <path d="M 900 160 V 184" marker-end="url(#a)"/>
+    <path d="M 860 160 V 172 H 620 V 184" marker-end="url(#a)"/>
+    <path d="M 450 186 V 162" marker-end="url(#a)"/>
+  </g>
+  <text x="372" y="110" text-anchor="middle" font-size="11" fill="#57606a">x′, W</text>
+  <text x="458" y="180" font-size="11" fill="#57606a">q, k</text>
+
+  <!-- Threshold unit -->
+  <rect x="175" y="290" width="440" height="150" rx="8" fill="#fdf3e7" stroke="#b07a2f"/>
+  <text x="190" y="310" font-weight="600" fill="#8a5a17">Threshold unit, 4 stages (shared by RAT and CAT)</text>
+  <g>
+    <rect x="190" y="324" width="96" height="100" rx="6" fill="#ffffff" stroke="#b07a2f"/>
+    <text x="238" y="354" text-anchor="middle" font-weight="600">1 Select</text>
+    <text x="238" y="372" text-anchor="middle" font-size="11" fill="#57606a">row (RAT) or</text>
+    <text x="238" y="386" text-anchor="middle" font-size="11" fill="#57606a">column (CAT)</text>
+    <rect x="296" y="324" width="96" height="100" rx="6" fill="#ffffff" stroke="#b07a2f"/>
+    <text x="344" y="354" text-anchor="middle" font-weight="600">2 Add</text>
+    <text x="344" y="372" text-anchor="middle" font-size="11" fill="#57606a">up to 32</text>
+    <text x="344" y="386" text-anchor="middle" font-size="11" fill="#57606a">elements</text>
+    <rect x="402" y="324" width="96" height="100" rx="6" fill="#ffffff" stroke="#b07a2f"/>
+    <text x="450" y="354" text-anchor="middle" font-weight="600">3 ÷ L, compare</text>
+    <text x="450" y="372" text-anchor="middle" font-size="11" fill="#57606a">L = 4, 8, 16, 32</text>
+    <text x="450" y="386" text-anchor="middle" font-size="11" fill="#57606a">(mux)</text>
+    <rect x="508" y="324" width="96" height="100" rx="6" fill="#ffffff" stroke="#b07a2f"/>
+    <text x="556" y="354" text-anchor="middle" font-weight="600">4 Update</text>
+    <text x="556" y="372" text-anchor="middle" font-size="11" fill="#57606a">x′ row, or one</text>
+    <text x="556" y="386" text-anchor="middle" font-size="11" fill="#57606a">score (last row)</text>
+  </g>
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 286 374 H 294" marker-end="url(#a)"/>
+    <path d="M 392 374 H 400" marker-end="url(#a)"/>
+    <path d="M 498 374 H 506" marker-end="url(#a)"/>
+    <path d="M 190 100 H 160 V 374 H 188" marker-end="url(#a)"/>
+    <path d="M 806 228 V 262 H 238 V 322" marker-end="url(#a)"/>
+  </g>
+  <text x="152" y="300" text-anchor="end" font-size="11" fill="#57606a">RAT on x,</text>
+  <text x="152" y="314" text-anchor="end" font-size="11" fill="#57606a">one row behind</text>
+  <text x="152" y="328" text-anchor="end" font-size="11" fill="#57606a">the ROM reads</text>
+  <text x="520" y="256" text-anchor="middle" font-size="11" fill="#57606a">CAT on q·kᵀ</text>
+
+  <!-- scores x v -->
+  <rect x="645" y="290" width="300" height="150" rx="8" fill="#eef7ee" stroke="#4a8f57"/>
+  <text x="660" y="310" font-weight="600" fill="#2f6b3c">scores · v (last token only)</text>
+  <rect x="660" y="324" width="82" height="100" rx="6" fill="#ffffff" stroke="#4a8f57"/>
+  <text x="701" y="354" text-anchor="middle" font-weight="600">Multiply</text>
+  <text x="701" y="372" text-anchor="middle" font-size="11" fill="#57606a">1 × (25 × 11)</text>
+  <rect x="752" y="324" width="82" height="100" rx="6" fill="#ffffff" stroke="#4a8f57"/>
+  <text x="793" y="354" text-anchor="middle" font-weight="600">Add</text>
+  <text x="793" y="372" text-anchor="middle" font-size="11" fill="#57606a">32-entry</text>
+  <text x="793" y="386" text-anchor="middle" font-size="11" fill="#57606a">register + sum</text>
+  <rect x="844" y="324" width="86" height="100" rx="6" fill="#ffffff" stroke="#4a8f57"/>
+  <text x="887" y="354" text-anchor="middle" font-weight="600">Output</text>
+  <text x="887" y="372" text-anchor="middle" font-size="11" fill="#57606a">8 values</text>
+  <g stroke="#57606a" stroke-width="1.5" fill="none">
+    <path d="M 604 374 H 658" marker-end="url(#a)"/>
+    <path d="M 742 374 H 750" marker-end="url(#a)"/>
+    <path d="M 834 374 H 842" marker-end="url(#a)"/>
+    <path d="M 640 228 V 280 H 701 V 322" marker-end="url(#a)"/>
+    <path d="M 887 424 V 466" marker-end="url(#a)"/>
+  </g>
+  <text x="631" y="366" text-anchor="middle" font-size="11" fill="#57606a">1 × L</text>
+  <text x="648" y="276" font-size="11" fill="#57606a">v</text>
+  <text x="887" y="484" text-anchor="middle" font-size="12">o_data, 8 cycles</text>
+
+  <text x="15" y="500" font-size="11" fill="#57606a">The read FSM and the compute FSM run side by side. Every arrow between numbered stages is a register boundary.</text>
+</svg>
